@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRIFT TELEMETRY — JDM Lap Analyzer</title>
+<link rel="stylesheet" href="./css/base.css"><link rel="stylesheet" href="./css/app.css">
+</head><body><div class="shell">
+  <header class="topbar card">
+    <div class="brand"><span class="dot"></span><div><div class="title">Drift Telemetry</div><div class="sub">Interactive Touge &amp; Circuit Lap Analyzer</div></div></div>
+    <div class="row" id="trackBtns"></div>
+  </header>
+  <section class="grid-3" id="kpis"></section>
+  <section class="card" style="margin-top:16px">
+    <div class="label" style="margin-bottom:10px">Speed (km/h) · RPM · Lateral G</div>
+    <canvas id="chart" width="1020" height="290"></canvas>
+    <div class="scrubber"><span class="label mono" id="distLbl">0 m</span><input id="scrub" type="range" min="0" max="100" value="40"><span class="label mono" id="deltaLbl">±0.00s</span></div>
+  </section>
+  <section class="card" style="margin-top:16px">
+    <div class="label" style="margin-bottom:10px">Sector Breakdown</div>
+    <div id="sectors" class="grid-3"></div>
+  </section>
+</div><script type="module" src="./js/app.js"></script></body></html>
