@@ -1,7 +1,8 @@
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
-#chart { width: 100%; height: 280px; border-radius: 12px; background: rgba(3,6,14,0.72); border: 1px solid var(--border); display: block; }
+#chart { width: 100%; height: 280px; border-radius: 12px; background: rgba(3,6,14,0.72); border: 1px solid var(--border); display: block; cursor: ew-resize; }
 .scrubber { display: grid; grid-template-columns: 70px 1fr 80px; align-items: center; gap: 12px; margin-top: 12px; }
 .scrubber input { width: 100%; accent-color: var(--accent); }
 .kpi-val { font-size: 28px; font-weight: 700; margin-top: 6px; font-family: var(--mono); }
 .sector-box { padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
 .good { color: #32ff9f; } .bad { color: #ff5f7a; }
+@media (max-width: 520px) { .kpi-val { font-size: 22px; } #chart { height: 210px; } }
