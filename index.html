@@ -1,22 +1,66 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive JDM lap telemetry analyzer with speed, RPM, lateral G plots and sector deltas.">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<title>DRIFT TELEMETRY — JDM Lap Analyzer</title>
-<link rel="stylesheet" href="./css/base.css"><link rel="stylesheet" href="./css/app.css">
-</head><body><div class="shell">
-  <header class="topbar card">
-    <div class="brand"><span class="dot"></span><div><div class="title">Drift Telemetry</div><div class="sub">Interactive Touge &amp; Circuit Lap Analyzer</div></div></div>
-    <div class="row" id="trackBtns"></div>
-  </header>
-  <section class="grid-3" id="kpis"></section>
-  <section class="card" style="margin-top:16px">
-    <div class="label" style="margin-bottom:10px">Speed (km/h) · RPM · Lateral G</div>
-    <canvas id="chart" width="1020" height="290"></canvas>
-    <div class="scrubber"><span class="label mono" id="distLbl">0 m</span><input id="scrub" type="range" min="0" max="100" value="40"><span class="label mono" id="deltaLbl">±0.00s</span></div>
-  </section>
-  <section class="card" style="margin-top:16px">
-    <div class="label" style="margin-bottom:10px">Sector Breakdown</div>
-    <div id="sectors" class="grid-3"></div>
-  </section>
-</div><script type="module" src="./js/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="F1/MoTeC inspired motorsport telemetry analyzer with speed, RPM, brake trace, sector deltas, and G-G friction circle." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Drift Telemetry — MoTeC Pit Wall</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="pitwall">
+    <header class="topbar">
+      <div class="brand">
+        <span class="fia-stripe"></span>
+        <div>
+          <div class="brand-name">DRIFT TELEMETRY <span class="tag">LIVE PIT WALL</span></div>
+          <div class="brand-sub">Chassis &amp; Powertrain Lap Analysis · Ref Compare Active</div>
+        </div>
+      </div>
+      <div class="track-tabs" id="trackTabs"></div>
+    </header>
+
+    <section class="tower-grid" id="kpiStrip"></section>
+
+    <section class="main-split">
+      <div class="panel">
+        <div class="panel-head">
+          <span>MULTI-CHANNEL TRACE — SPEED (KM/H) · THROTTLE · BRAKE</span>
+          <span class="legend">
+            <i style="background:#FFFFFF"></i>SPD
+            <i style="background:#00D26A"></i>THR
+            <i style="background:#E10600"></i>BRK
+            <i style="background:#FFD100"></i>RPM
+          </span>
+        </div>
+        <canvas id="traceCanvas" width="900" height="310"></canvas>
+        <div class="scrubber">
+          <button class="play-btn" id="playBtn">▶ PLAY</button>
+          <input id="scrub" type="range" min="0" max="120" value="44" />
+          <span class="mono red" id="distLbl">1,760 m</span>
+        </div>
+      </div>
+
+      <aside class="panel side-panel">
+        <div class="panel-head">
+          <span>G-G FRICTION CIRCLE</span>
+          <span class="mono dim">1.6G MAX</span>
+        </div>
+        <canvas id="ggCanvas" width="280" height="240"></canvas>
+        <div class="pedal-bars">
+          <div class="pedal-row"><span class="mono">THR</span><div class="bar-bg"><div id="thrBar" class="bar-fill green"></div></div><span class="mono" id="thrVal">0%</span></div>
+          <div class="pedal-row"><span class="mono">BRK</span><div class="bar-bg"><div id="brkBar" class="bar-fill red"></div></div><span class="mono" id="brkVal">0%</span></div>
+          <div class="pedal-row"><span class="mono">GEAR</span><span class="gear-pill mono" id="gearVal">4</span><span class="mono dim" id="slipLbl">GRIP OPTIMAL</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel sectors-panel">
+      <div class="panel-head"><span>TIMING SECTORS &amp; APEX CALLOUTS</span><span class="mono dim">USE ← / → TO STEP</span></div>
+      <div class="sectors-grid" id="sectors"></div>
+    </section>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
