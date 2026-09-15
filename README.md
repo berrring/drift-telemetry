@@ -1,10 +1,14 @@
 # Drift Telemetry
 
-Interactive **JDM Lap Telemetry & Sector Delta Analyzer** for Hakone Touge, Tsukuba TC2000, and Suzuka West.
+Interactive **F1 / MoTeC Pit Wall** motorsport telemetry analyzer with speed, throttle, brake traces, sector deltas, and G-G friction circle.
 
 **Live Demo:** https://berrring.github.io/drift-telemetry/
 
-## Features
-- Multi-channel Canvas plot: Speed (km/h), RPM, Lateral G, and braking-zone highlights
-- Drag/slider scrubbing + `ArrowLeft`/`ArrowRight` frame stepping
-- Real-time KPI readout and sector delta breakdown
+## Backend (`backend/`) — Java 21 + Spring Boot 3
+- `GET /api/health`
+- `GET /api/tracks`
+- `POST /api/telemetry/analyze` — peak lateral G, average speed, and braking-zone detection
+
+```bash
+cd backend && mvn test && mvn spring-boot:run
+```
